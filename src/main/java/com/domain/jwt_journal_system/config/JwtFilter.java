@@ -48,6 +48,9 @@ public class JwtFilter extends OncePerRequestFilter
             }catch (Exception e)
             {
                 System.out.println(e.getMessage());
+                // setStatus, not sendError: sendError forwards to /error, which is secured and would answer 403
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                response.setHeader("WWW-Authenticate", "Bearer error=\"invalid_token\"");
                 return;
             }
         }
