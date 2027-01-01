@@ -5,6 +5,7 @@ import com.domain.jwt_journal_system.Model.DTO.PatientResDTO;
 import com.domain.jwt_journal_system.Model.Patient;
 import com.domain.jwt_journal_system.Repo.PatientRepo;
 import com.domain.jwt_journal_system.exception.ResourceAlreadyExistsException;
+import com.domain.jwt_journal_system.exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -34,7 +35,7 @@ public class PatientService {
 
     public PatientResDTO getPatient(Long id){
         Patient patient = repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Patient not found with id: " + id));
         return mapper.toPatientResponseDTO(patient);
     }
 
@@ -50,7 +51,7 @@ public class PatientService {
     public PatientResDTO updatePatient(Long id, PatientReqDTO dto) {
         // Hämta befintlig patient
         Patient existingPatient = repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Patient not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Patient not found with id: " + id));
 
         // Kolla om personnummer ändras och om det nya redan finns
         if (!existingPatient.getPersonalNumber().equals(dto.getPersonalNumber())
@@ -74,7 +75,7 @@ public class PatientService {
     public void deletePatient(Long id) {
         // Kolla att patienten finns
         if (!repo.existsById(id)) {
-            throw new RuntimeException("Patient not found with id: " + id);
+            throw new ResourceNotFoundException("Patient not found with id: " + id);
         }
         repo.deleteById(id);
     }

@@ -78,8 +78,5 @@ A new patient needs all of these fields:
 | `400` | Invalid input |
 | `401` | Missing, invalid or expired token, or wrong username or password |
 | `403` | The role does not allow the request |
+| `404` | Unknown patient ID |
 | `409` | Duplicate personal number |
-
-## Known limitations
-
-- An unknown patient ID returns `500`.
